@@ -1,0 +1,19 @@
+<!doctype html><html><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>URL Shortener</title>
+<style>body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Helvetica,Arial,sans-serif;display:flex;align-items:center;justify-content:center;min-height:100vh;background:#0f172a;color:#e2e8f0;margin:0}
+.card{background:#111827;border:1px solid #1f2937;border-radius:16px;padding:32px;max-width:640px;width:92%;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+h1{margin:0 0 8px;font-size:28px}.desc{margin-top:0;color:#94a3b8}form{display:flex;gap:8px;margin-top:16px}
+input[type=text]{flex:1;padding:12px 14px;border-radius:10px;border:1px solid #334155;background:#0b1220;color:#e2e8f0}
+button{padding:12px 16px;border-radius:10px;border:0;background:#22c55e;color:#0b1220;font-weight:700;cursor:pointer}
+.result{margin-top:16px;padding:12px 14px;background:#0b1220;border:1px solid #334155;border-radius:10px;display:none}
+.admin-link{margin-top:10px;font-size:14px;color:#93c5fd}a{color:#60a5fa}</style></head>
+<body><div class="card"><h1>URL Shortener</h1><p class="desc">Paste a long URL and get a short link instantly.</p>
+<form id="shorten-form"><input id="longUrl" type="text" placeholder="https://example.com/some/very/long/path" required />
+<button type="submit">Shorten</button></form><div id="result" class="result"></div><div class="admin-link"><a href="/admin.html">Admin: View all links</a></div></div>
+<script>
+const form=document.getElementById("shorten-form");const resultBox=document.getElementById("result");
+form.addEventListener("submit",async(e)=>{e.preventDefault();const longUrl=document.getElementById("longUrl").value.trim();
+try{const res=await fetch("/api/shorten",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({longUrl})});
+const data=await res.json();if(res.ok){resultBox.style.display="block";resultBox.innerHTML=`Short URL: <a href="${data.shortUrl}" target="_blank" rel="noreferrer">${data.shortUrl}</a>`}
+else{resultBox.style.display="block";resultBox.textContent=data.error||"Something went wrong"}}catch(e){resultBox.style.display="block";resultBox.textContent="Network error"}});
+</script></body></html>
